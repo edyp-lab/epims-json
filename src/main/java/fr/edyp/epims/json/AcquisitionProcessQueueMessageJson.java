@@ -17,27 +17,36 @@
 
 package fr.edyp.epims.json;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class AcquisitionProcessQueueMessageJson extends AcquisitionFileMessageJson {
-    private String processConfigName;
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
+    private List<String> processConfigNames = new ArrayList<>();
 
     public AcquisitionProcessQueueMessageJson() {
     }
 
-    public AcquisitionProcessQueueMessageJson(AcquisitionFileMessageJson acquisitionFileMessage, String processConfigName) {
+    public AcquisitionProcessQueueMessageJson(AcquisitionFileMessageJson acquisitionFileMessage, List<String> processConfigNames) {
         setSampleDescriptor(acquisitionFileMessage.getSampleDescriptor());
         setAcquisitionFileDescriptor(acquisitionFileMessage.getAcquisitionFileDescriptor());
-        this.processConfigName = processConfigName;
+        setProcessConfigNames(processConfigNames);
+    }
+
+    public AcquisitionProcessQueueMessageJson(AcquisitionFileMessageJson acquisitionFileMessage, String processConfigName) {
+        this(acquisitionFileMessage, processConfigName == null ? null : List.of(processConfigName));
     }
 
     @JsonProperty("process_config_name")
-    public String getProcessConfigName() {
-        return processConfigName;
+    public List<String> getProcessConfigNames() {
+        return processConfigNames;
     }
 
     @JsonProperty("process_config_name")
-    public void setProcessConfigName(String processConfigName) {
-        this.processConfigName = processConfigName;
+    public void setProcessConfigNames(List<String> processConfigNames) {
+        this.processConfigNames = processConfigNames == null ? new ArrayList<>() : new ArrayList<>(processConfigNames);
     }
 }
